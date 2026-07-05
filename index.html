@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KnowledgeGraph AI — Living Company Brain</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- AUTH OVERLAY STACK -->
+  <div id="auth-overlay" class="auth-wrapper">
+    <!-- SPLASH SCREEN -->
+    <div id="splash-screen" class="auth-flow-screen">
+      <div class="glowing-ring">
+        <div class="glowing-ring-inner">
+          <i data-lucide="shield" style="color: var(--primary-color); width: 36px; height: 36px;"></i>
+        </div>
+      </div>
+      <h1 class="logo-large">KnowledgeGraph <span>AI</span></h1>
+      <p class="tagline">The Living Company Brain</p>
+      <div class="splash-footer">
+        <div class="indicator-dot" style="background: var(--secondary-color); width: 8px; height: 8px; animation: glowPulse 1.5s infinite;"></div>
+        <p class="footer-text">SECURE ENTERPRISE BRAIN PORTAL</p>
+      </div>
+    </div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="glass-card auth-flow-screen" style="display: none;">
+      <h2 class="card-title">Welcome Back</h2>
+      <p class="card-subtitle">Access your organization's collective intelligence database.</p>
+      
+      <div class="input-group">
+        <label class="input-label">Work Email</label>
+        <div class="input-container">
+          <i data-lucide="mail"></i>
+          <input type="email" id="login-email" placeholder="name@company.com" value="elena.r@enterprise.ai">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="input-label-row">
+          <label class="input-label">Credentials</label>
+          <a href="#" class="forgot-link" onclick="switchAuthScreen('forgot')">Forgot Password?</a>
+        </div>
+        <div class="input-container">
+          <i data-lucide="lock"></i>
+          <input type="password" id="login-password" placeholder="Enter security credentials" value="password123">
+        </div>
+      </div>
+
+      <button class="primary-btn" onclick="handleAuthSubmit('login')">
+        <i data-lucide="log-in"></i> Access System
+      </button>
+
+      <div class="social-divider">
+        <div class="social-divider-line"></div>
+        <span class="social-divider-text">OR ENTERPRISE LOGIN</span>
+        <div class="social-divider-line"></div>
+      </div>
+
+      <div class="social-row">
+        <button class="social-btn" onclick="handleAuthSubmit('social')">
+          <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="Google"> Google
+        </button>
+        <button class="social-btn" onclick="handleAuthSubmit('social')">
+          <img src="https://cdn-icons-png.flaticon.com/512/732/732221.png" alt="Microsoft"> Microsoft
+        </button>
+      </div>
+
+      <div class="form-footer">
+        <span class="form-footer-text">New organization?</span>
+        <a href="#" class="form-footer-link" onclick="switchAuthScreen('signup')">Create Brain</a>
+      </div>
+    </div>
+
+    <!-- SIGNUP SCREEN -->
+    <div id="signup-screen" class="glass-card auth-flow-screen" style="display: none;">
+      <h2 class="card-title">Initialize Brain</h2>
+      <p class="card-subtitle">Set up a knowledge repository for your company in seconds.</p>
+
+      <div class="input-group">
+        <label class="input-label">Full Name</label>
+        <div class="input-container">
+          <i data-lucide="user"></i>
+          <input type="text" id="signup-name" placeholder="Jane Doe">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Work Email</label>
+        <div class="input-container">
+          <i data-lucide="mail"></i>
+          <input type="email" id="signup-email" placeholder="jane@company.com">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Password</label>
+        <div class="input-container">
+          <i data-lucide="lock"></i>
+          <input type="password" id="signup-password" placeholder="Minimum 8 characters">
+        </div>
+      </div>
+
+      <button class="primary-btn" onclick="handleAuthSubmit('signup')">
+        <i data-lucide="shield-check"></i> Provision Workspace
+      </button>
+
+      <div class="form-footer" style="margin-top: 20px;">
+        <span class="form-footer-text">Already registered?</span>
+        <a href="#" class="form-footer-link" onclick="switchAuthScreen('login')">Login</a>
+      </div>
+    </div>
+
+    <!-- FORGOT PASSWORD SCREEN -->
+    <div id="forgot-screen" class="glass-card auth-flow-screen" style="display: none;">
+      <div class="back-btn" onclick="switchAuthScreen('login')">
+        <i data-lucide="arrow-left"></i> Return
+      </div>
+      <h2 class="card-title">Secure Credentials</h2>
+      <p class="card-subtitle">Enter your work email. We will dispatch a recovery token link.</p>
+
+      <div class="input-group">
+        <label class="input-label">Work Email</label>
+        <div class="input-container">
+          <i data-lucide="mail"></i>
+          <input type="email" id="forgot-email" placeholder="name@company.com">
+        </div>
+      </div>
+
+      <button class="primary-btn" onclick="handleAuthSubmit('forgot')">
+        <i data-lucide="send"></i> Request Reset Link
+      </button>
+    </div>
+  </div>
+
+
+  <!-- MAIN APP STRUCTURE -->
+  <div id="app-container">
+    
+    <!-- SIDEBAR -->
+    <nav id="sidebar">
+      <div class="sidebar-header">
+        <h2 class="logo-text">KnowledgeGraph <span>AI</span></h2>
+      </div>
+
+      <div class="sidebar-menu">
+        <div class="menu-label">Main Console</div>
+        <div class="menu-item active" onclick="switchSection('dashboard')">
+          <i data-lucide="home"></i> Dashboard
+        </div>
+        <div class="menu-item" onclick="switchSection('chat')">
+          <i data-lucide="message-square"></i> AI Copilot Chat
+        </div>
+        <div class="menu-item" onclick="switchSection('graph')">
+          <i data-lucide="network"></i> Knowledge Graph
+        </div>
+        <div class="menu-item" onclick="switchSection('docs')">
+          <i data-lucide="file-text"></i> Document Center
+        </div>
+
+        <div class="menu-label">Intelligence</div>
+        <div class="menu-item" onclick="switchSection('meetings')">
+          <i data-lucide="mic"></i> Meeting Intel
+        </div>
+        <div class="menu-item" onclick="switchSection('profiles')">
+          <i data-lucide="users"></i> Workforce Profiles
+        </div>
+        <div class="menu-item" onclick="switchSection('projects')">
+          <i data-lucide="briefcase"></i> Project Hub
+        </div>
+
+        <div class="menu-label">Administration</div>
+        <div class="menu-item" onclick="switchSection('apps')">
+          <i data-lucide="sliders"></i> Connected Apps
+        </div>
+        <div class="menu-item" onclick="switchSection('insights')">
+          <i data-lucide="activity"></i> Strategic Insights
+        </div>
+        <div class="menu-item" onclick="switchSection('admin')">
+          <i data-lucide="settings"></i> System Admin
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="profile-card" onclick="switchSection('settings')">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" class="avatar" alt="Elena">
+          <div class="profile-info">
+            <div class="profile-name">Elena Rostova</div>
+            <div class="profile-role">Product Director</div>
+          </div>
+          <i data-lucide="chevron-right" style="color: var(--text-dim); width: 14px;"></i>
+        </div>
+      </div>
+    </nav>
+
+    <!-- VIEWPORT -->
+    <main id="viewport">
+      
+      <!-- HEADER -->
+      <header id="header">
+        <div class="header-title-block">
+          <div class="header-indicator">
+            <div class="indicator-dot"></div>
+            <span class="indicator-text">INDEX SYNC ACTIVE</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-btn" onclick="toggleDropdown('notif-dropdown')">
+            <i data-lucide="bell"></i>
+            <span class="badge" id="notif-badge">2</span>
+          </button>
+
+          <!-- Notification Dropdown -->
+          <div id="notif-dropdown" class="dropdown-panel">
+            <div class="dropdown-header">
+              <span class="dropdown-title">System Alerts</span>
+              <button class="dropdown-clear" onclick="clearNotifications()">Clear All</button>
+            </div>
+            <div class="notif-dropdown-list" id="notif-dropdown-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <button class="icon-btn" onclick="switchSection('settings')">
+            <i data-lucide="user"></i>
+          </button>
+        </div>
+      </header>
+
+
+      <!-- DASHBOARD SCREEN -->
+      <section id="dashboard-section" class="content-section active">
+        <!-- Banner Search -->
+        <div class="search-banner">
+          <h2 class="search-banner-title">KnowledgeGraph <span>AI</span></h2>
+          <p class="search-banner-desc">Query information across Slack, Teams, Jira, Confluence, and internal PDF documents.</p>
+          <div class="global-search-bar">
+            <i data-lucide="search"></i>
+            <input type="text" id="global-search-input" placeholder="Ask anything about deployment pipelines, pay API spec, Atlas Q3 objectives...">
+            <button class="global-search-btn" onclick="executeGlobalSearch()">
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+          <div class="search-examples">
+            <span class="examples-lbl">Examples:</span>
+            <span class="example-tag" onclick="quickSearchExample(this.innerText)">"How does our deployment pipeline work?"</span>
+            <span class="example-tag" onclick="quickSearchExample(this.innerText)">"Who worked on Project Atlas?"</span>
+            <span class="example-tag" onclick="quickSearchExample(this.innerText)">"What API authenticates payment?"</span>
+          </div>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="grid-4" style="margin-bottom: 24px;">
+          <div class="glass-panel metric-card">
+            <div class="metric-meta">
+              <span class="metric-label">Total Employees</span>
+              <span class="metric-val" id="kpi-employees">6</span>
+              <span class="metric-change"><i data-lucide="trending-up" style="width: 10px;"></i> +1 this month</span>
+            </div>
+            <div class="metric-icon"><i data-lucide="users"></i></div>
+          </div>
+
+          <div class="glass-panel metric-card">
+            <div class="metric-meta">
+              <span class="metric-label">Connected Apps</span>
+              <span class="metric-val" id="kpi-apps">6</span>
+              <span class="metric-change" style="color: var(--accent-color);">7 Available</span>
+            </div>
+            <div class="metric-icon" style="color: var(--secondary-color); background: rgba(59,130,246,0.08); border-color: rgba(59,130,246,0.15);"><i data-lucide="sliders"></i></div>
+          </div>
+
+          <div class="glass-panel metric-card">
+            <div class="metric-meta">
+              <span class="metric-label">Knowledge Nodes</span>
+              <span class="metric-val" id="kpi-nodes">18</span>
+              <span class="metric-change"><i data-lucide="trending-up" style="width: 10px;"></i> 24 connections</span>
+            </div>
+            <div class="metric-icon" style="color: var(--accent-color); background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.15);"><i data-lucide="network"></i></div>
+          </div>
+
+          <div class="glass-panel metric-card">
+            <div class="metric-meta">
+              <span class="metric-label">Documents Indexed</span>
+              <span class="metric-val" id="kpi-docs">5</span>
+              <span class="metric-change" style="color: var(--accent-color);">2 OCR scans pending</span>
+            </div>
+            <div class="metric-icon" style="color: #EC4899; background: rgba(236,72,153,0.08); border-color: rgba(236,72,153,0.15);"><i data-lucide="file-text"></i></div>
+          </div>
+        </div>
+
+        <!-- Quick actions -->
+        <h3 class="detail-section-title" style="margin-bottom: 12px;">Quick Operations</h3>
+        <div class="action-grid">
+          <div class="action-card" onclick="openUploadModal()">
+            <div class="action-icon-bg" style="color: #EC4899; background: rgba(236,72,153,0.15);"><i data-lucide="upload"></i></div>
+            <span class="action-lbl">Upload Doc</span>
+          </div>
+
+          <div class="action-card" onclick="switchSection('chat')">
+            <div class="action-icon-bg" style="color: var(--primary-color); background: rgba(139,92,246,0.15);"><i data-lucide="message-square"></i></div>
+            <span class="action-lbl">Ask AI</span>
+          </div>
+
+          <div class="action-card" onclick="openMeetingModal()">
+            <div class="action-icon-bg" style="color: var(--accent-color); background: rgba(16,185,129,0.15);"><i data-lucide="mic"></i></div>
+            <span class="action-lbl">Record Meeting</span>
+          </div>
+
+          <div class="action-card" onclick="switchSection('graph')">
+            <div class="action-icon-bg" style="color: var(--secondary-color); background: rgba(59,130,246,0.15);"><i data-lucide="network"></i></div>
+            <span class="action-lbl">View Graph</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Critical Risks Panel -->
+          <div class="glass-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <h3 class="detail-section-title" style="margin-bottom: 0;">Critical Knowledge Risks</h3>
+              <div class="risk-badge">
+                <i data-lucide="alert-triangle" style="width: 12px; height: 12px;"></i>
+                <span id="risk-count">2 High Risks</span>
+              </div>
+            </div>
+            <div class="risk-alert-list" id="dashboard-risk-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="glass-panel">
+            <h3 class="detail-section-title" style="margin-bottom: 16px;">Recent Activity Feed</h3>
+            <div class="notif-dropdown-list" id="dashboard-activity-list" style="max-height: 380px;">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- AI CHAT SCREEN -->
+      <section id="chat-section" class="content-section">
+        <!-- Message list -->
+        <div class="chat-log" id="chat-log">
+          <!-- Welcome bubble -->
+        </div>
+
+        <!-- Chat controls input bar -->
+        <div class="chat-input-bar">
+          <button class="chat-mic-btn" onclick="startVoiceInputModal()">
+            <i data-lucide="mic"></i>
+          </button>
+          <div class="chat-input-container">
+            <input type="text" id="chat-input" placeholder="Ask a question about cloud architecture, Stripe settlements, Atlas roadmap...">
+          </div>
+          <button class="chat-send-btn" id="chat-send-btn" onclick="submitChatMessage()" disabled>
+            <i data-lucide="send"></i>
+          </button>
+        </div>
+      </section>
+
+
+      <!-- KNOWLEDGE GRAPH SCREEN -->
+      <section id="graph-section" class="content-section">
+        <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-end;">
+          <div>
+            <h2 class="page-title">Interactive Knowledge Graph</h2>
+            <p class="page-subtitle">Real-time force-physics visual mappings of corporate relationships and assets.</p>
+          </div>
+          <div class="list-search" style="max-width: 250px; height: 36px; background: rgba(0,0,0,0.25);">
+            <i data-lucide="search" style="width: 14px;"></i>
+            <input type="text" id="graph-search" placeholder="Filter graph elements..." oninput="filterGraphNodes()">
+          </div>
+        </div>
+
+        <div class="split-container">
+          <!-- SVG physics Canvas -->
+          <div class="split-left" style="overflow: hidden; padding-right: 0;">
+            <div id="graph-canvas-container">
+              <!-- Zoom tools -->
+              <div class="graph-controls">
+                <button class="graph-btn" onclick="adjustGraphZoom(1.15)">+</button>
+                <button class="graph-btn" onclick="adjustGraphZoom(0.85)">−</button>
+                <button class="graph-btn fit" onclick="resetGraphView()">RESET</button>
+              </div>
+
+              <!-- Main SVG Canvas -->
+              <svg id="graph-svg"></svg>
+
+              <!-- Legend -->
+              <div class="graph-legend">
+                <div class="legend-item"><div class="legend-dot" style="background: var(--primary-color);"></div>People</div>
+                <div class="legend-item"><div class="legend-dot" style="background: var(--secondary-color);"></div>Projects</div>
+                <div class="legend-item"><div class="legend-dot" style="background: var(--accent-color);"></div>Meetings</div>
+                <div class="legend-item"><div class="legend-dot" style="background: #EC4899;"></div>Docs</div>
+                <div class="legend-item"><div class="legend-dot" style="background: #06B6D4;"></div>Tech Assets</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right node Inspector panel -->
+          <div class="split-right">
+            <div class="glass-panel glowing" id="node-inspector-panel" style="height: 460px; overflow-y: auto;">
+              <div class="no-select-message" id="inspector-placeholder" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center;">
+                <i data-lucide="network" style="width: 48px; height: 48px; color: var(--text-dim); margin-bottom: 16px;"></i>
+                <p style="color: var(--text-dim); font-size: 13px; padding: 0 24px;">Click any node inside the physics canvas to trace dependency relationships and document trails.</p>
+              </div>
+              
+              <!-- Populated Inspector Content -->
+              <div id="inspector-content" style="display: none;">
+                <!-- Filled dynamically by JavaScript -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- DOCUMENT CENTER SCREEN -->
+      <section id="docs-section" class="content-section">
+        <div class="page-header">
+          <h2 class="page-title">Document Hub</h2>
+          <p class="page-subtitle">Centralized file sync lists, semantic analysis, and duplication controls.</p>
+        </div>
+
+        <div class="tabs-row">
+          <button class="tab-btn active" onclick="switchDocTab('ALL', this)">All Files</button>
+          <button class="tab-btn" onclick="switchDocTab('OUTDATED', this)">Outdated Alert</button>
+          <button class="tab-btn" onclick="switchDocTab('DUPLICATES', this)">Duplicates Detected</button>
+        </div>
+
+        <div class="search-upload-bar">
+          <div class="list-search">
+            <i data-lucide="search"></i>
+            <input type="text" id="doc-search" placeholder="Search indexed PDFs, slides, text drafts..." oninput="filterDocumentsList()">
+          </div>
+          <button class="upload-trigger-btn" onclick="openUploadModal()">
+            <i data-lucide="plus"></i> Upload Document
+          </button>
+        </div>
+
+        <div class="split-container" style="height: calc(100% - 130px);">
+          <!-- Left Documents List -->
+          <div class="split-left" id="doc-list-container">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Right Document Details Drawer -->
+          <div class="split-right">
+            <div class="glass-panel glowing" id="doc-details-panel" style="height: 100%; overflow-y: auto;">
+              <div class="no-select-message" id="doc-placeholder" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center;">
+                <i data-lucide="file-text" style="width: 48px; height: 48px; color: var(--text-dim); margin-bottom: 16px;"></i>
+                <p style="color: var(--text-dim); font-size: 13px;">Select any document to inspect OCR text extract, revision logs, and AI actions.</p>
+              </div>
+
+              <!-- Content Populated Dynamically -->
+              <div id="doc-details-content" style="display: none;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- MEETING INTEL SCREEN -->
+      <section id="meetings-section" class="content-section">
+        <div class="page-header">
+          <h2 class="page-title">Meeting Intelligence</h2>
+          <p class="page-subtitle">Analyze transcripts, extract checklist actions, and record corporate decisions.</p>
+        </div>
+
+        <button class="meeting-record-btn" onclick="openMeetingModal()">
+          <i data-lucide="mic"></i> Record Live Session
+        </button>
+
+        <div class="split-container" style="height: calc(100% - 120px);">
+          <!-- Left Meetings List -->
+          <div class="split-left" id="meetings-list-container">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Right Meeting Briefing -->
+          <div class="split-right">
+            <div class="glass-panel glowing" id="meeting-details-panel" style="height: 100%; overflow-y: auto;">
+              <div class="no-select-message" id="meeting-placeholder" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center;">
+                <i data-lucide="mic" style="width: 48px; height: 48px; color: var(--text-dim); margin-bottom: 16px;"></i>
+                <p style="color: var(--text-dim); font-size: 13px;">Select a recorded sync meeting to inspect extracted decisions and checklist assignees.</p>
+              </div>
+
+              <!-- Content Populated Dynamically -->
+              <div id="meeting-details-content" style="display: none;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- WORKFORCE SCREEN -->
+      <section id="profiles-section" class="content-section">
+        <div class="page-header">
+          <h2 class="page-title">Workforce Capability Registry</h2>
+          <p class="page-subtitle">Inspect personnel expertise indexes, risk metrics, and Single Point of Failure (SPOF) warnings.</p>
+        </div>
+
+        <div class="search-upload-bar">
+          <div class="list-search">
+            <i data-lucide="search"></i>
+            <input type="text" id="employee-search" placeholder="Search workers by name or skill..." oninput="filterEmployeesList()">
+          </div>
+        </div>
+
+        <div class="split-container" style="height: calc(100% - 110px);">
+          <!-- Left Employees List -->
+          <div class="split-left" id="employees-list-container">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Right Employee Detail Profile Card -->
+          <div class="split-right">
+            <div class="glass-panel glowing" id="employee-details-panel" style="height: 100%; overflow-y: auto;">
+              <div class="no-select-message" id="employee-placeholder" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center;">
+                <i data-lucide="users" style="width: 48px; height: 48px; color: var(--text-dim); margin-bottom: 16px;"></i>
+                <p style="color: var(--text-dim); font-size: 13px;">Select any colleague profile to inspect expert skillsets and single-point workload exposures.</p>
+              </div>
+
+              <!-- Content Populated Dynamically -->
+              <div id="employee-details-content" style="display: none;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- PROJECT HUB SCREEN -->
+      <section id="projects-section" class="content-section">
+        <div class="page-header">
+          <h2 class="page-title">Project Initiatives</h2>
+          <p class="page-subtitle">Track project health indices, timeline risk blockers, and repository connections.</p>
+        </div>
+
+        <div class="search-upload-bar">
+          <div class="list-search">
+            <i data-lucide="search"></i>
+            <input type="text" id="project-search" placeholder="Search initiatives..." oninput="filterProjectsList()">
+          </div>
+        </div>
+
+        <div class="split-container" style="height: calc(100% - 110px);">
+          <!-- Left Projects list -->
+          <div class="split-left" id="projects-list-container">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Right Project Detail Panel -->
+          <div class="split-right">
+            <div class="glass-panel glowing" id="project-details-panel" style="height: 100%; overflow-y: auto;">
+              <div class="no-select-message" id="project-placeholder" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center;">
+                <i data-lucide="briefcase" style="width: 48px; height: 48px; color: var(--text-dim); margin-bottom: 16px;"></i>
+                <p style="color: var(--text-dim); font-size: 13px;">Select any project to trace repositories, members, dependency chains, and active issues.</p>
+              </div>
+
+              <!-- Content Populated Dynamically -->
+              <div id="project-details-content" style="display: none;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- CONNECTED APPS SCREEN -->
+      <section id="apps-section" class="content-section">
+        <div class="page-header">
+          <h2 class="page-title">Connected App Integrations</h2>
+          <p class="page-subtitle">Authorize, configure, and force-sync data pipelines across corporate channels.</p>
+        </div>
+
+        <div class="grid-2" id="apps-grid-container">
+          <!-- Dynamically populated app cards -->
+        </div>
+      </section>
+
+
+      <!-- STRATEGIC INSIGHTS SCREEN -->
+      <section id="insights-section" class="content-section">
+        <div class="page-header">
+          <h2 class="page-title">Strategic System Analytics</h2>
+          <p class="page-subtitle">Review AI-audited skill densities, workloads, and document health summaries.</p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 24px;">
+          <!-- SVG Bar Chart -->
+          <div class="glass-panel">
+            <h3 class="detail-section-title" style="margin-bottom: 16px;">Capability & Skill Distribution</h3>
+            <div class="chart-container" id="skills-chart-box">
+              <!-- SVG chart injected dynamically by app.js -->
+            </div>
+          </div>
+
+          <!-- Workload Alerts -->
+          <div class="glass-panel">
+            <h3 class="detail-section-title" style="margin-bottom: 16px;">Workload & Attrition Exposures</h3>
+            <div class="risk-alert-list" id="insights-workload-list">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Knowledge Gaps -->
+          <div class="glass-panel">
+            <h3 class="detail-section-title" style="margin-bottom: 16px;">Detected Knowledge Gaps</h3>
+            <div class="risk-alert-list" id="insights-gaps-list">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Redundant files -->
+          <div class="glass-panel">
+            <h3 class="detail-section-title" style="margin-bottom: 16px;">Redundant Documentation Indexes</h3>
+            <div class="risk-alert-list" id="insights-duplicates-list">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- SYSTEM ADMIN SCREEN -->
+      <section id="admin-section" class="content-section">
+        <div class="page-header">
+          <h2 class="page-title">Governance & Administration</h2>
+          <p class="page-subtitle">Set data-merge policies, choose active LLM engines, and trace sync operations.</p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 24px;">
+          <!-- Policies -->
+          <div class="glass-panel">
+            <h3 class="detail-section-title" style="margin-bottom: 16px;">Governance Policies</h3>
+            
+            <div class="policy-toggle-row">
+              <div class="policy-meta">
+                <span class="policy-label">Auto-Deduplicate Documents</span>
+                <p class="policy-desc">Deduplicate upload streams and suggest merge decisions automatically.</p>
+              </div>
+              <label class="policy-switch">
+                <input type="checkbox" id="policy-dedup" checked>
+                <span class="slider-toggle"></span>
+              </label>
+            </div>
+
+            <div class="policy-toggle-row">
+              <div class="policy-meta">
+                <span class="policy-label">Real-time App Scanning</span>
+                <p class="policy-desc">Continuously parse Slack/MS Teams webhook conversations to map decision paths.</p>
+              </div>
+              <label class="policy-switch">
+                <input type="checkbox" id="policy-slack" checked>
+                <span class="slider-toggle"></span>
+              </label>
+            </div>
+
+            <div class="policy-toggle-row">
+              <div class="policy-meta">
+                <span class="policy-label">SPOF Analysis Scan</span>
+                <p class="policy-desc">Flag workforce tasks assigned exclusively to single developers.</p>
+              </div>
+              <label class="policy-switch">
+                <input type="checkbox" id="policy-spof" checked>
+                <span class="slider-toggle"></span>
+              </label>
+            </div>
+
+            <div class="policy-toggle-row">
+              <div class="policy-meta">
+                <span class="policy-label">Offline SQLite Index</span>
+                <p class="policy-desc">Cache visual nodes locally for zero-latency offline viewing.</p>
+              </div>
+              <label class="policy-switch">
+                <input type="checkbox" id="policy-local">
+                <span class="slider-toggle"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Models -->
+          <div class="glass-panel">
+            <h3 class="detail-section-title" style="margin-bottom: 16px;">AI Model Integration Engine</h3>
+            
+            <div class="input-group">
+              <label class="input-label">Selected Foundation Model</label>
+              <div class="input-container" style="background: rgba(0,0,0,0.15);">
+                <i data-lucide="cpu" style="color: var(--primary-color);"></i>
+                <input type="text" id="admin-model-name" value="GPT-4o (Cross-graph reasoning)" style="cursor: not-allowed;" readonly>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Maximum Response Token limit</label>
+              <div class="input-container">
+                <i data-lucide="sliders"></i>
+                <input type="text" id="admin-token-limit" value="4,096 tokens">
+              </div>
+            </div>
+
+            <div class="input-group" style="margin-bottom: 0;">
+              <label class="input-label">Graph Depth Search Level</label>
+              <div class="input-container" style="background: rgba(0,0,0,0.15);">
+                <i data-lucide="network" style="color: var(--secondary-color);"></i>
+                <input type="text" id="admin-search-depth" value="3 levels (Adjacent nodes)" style="cursor: not-allowed;" readonly>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sync Log outputs -->
+        <div class="glass-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h3 class="detail-section-title" style="margin-bottom: 0;">Sync Operations Log</h3>
+            <button class="dropdown-clear" onclick="clearSyncLogs()">Clear Logs</button>
+          </div>
+          <div class="logs-list" id="admin-logs-console">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+
+      <!-- SETTINGS & PROFILE SCREEN -->
+      <section id="settings-section" class="content-section">
+        <div class="page-header">
+          <h2 class="page-title">Personal Settings</h2>
+          <p class="page-subtitle">Configure API endpoint keys, VPC nodes, and user credentials.</p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 24px;">
+          <!-- API Keys config -->
+          <div class="glass-panel">
+            <h3 class="detail-section-title" style="margin-bottom: 16px;">Database & API keys</h3>
+            
+            <div class="input-group">
+              <label class="input-label">Neo4j AuraDB Endpoint URI</label>
+              <div class="input-container">
+                <i data-lucide="database"></i>
+                <input type="text" id="api-neo-uri" value="neo4j+s://a8f4c91b.databases.neo4j.io">
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Neo4j Password credentials</label>
+              <div class="input-container">
+                <i data-lucide="key"></i>
+                <input type="password" id="api-neo-pass" value="superSecretPassword123">
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Firebase Auth API Key</label>
+              <div class="input-container">
+                <i data-lucide="shield"></i>
+                <input type="password" id="api-firebase" value="AIzaSyA8B2C3D4E5F6G7H8I9J0K1">
+              </div>
+            </div>
+
+            <div class="input-group" style="margin-bottom: 0;">
+              <label class="input-label">Sarvam AI Translation Endpoint Key</label>
+              <div class="input-container">
+                <i data-lucide="cloud-lightning"></i>
+                <input type="password" id="api-sarvam" value="sa-key-928d3bc47a8e910f2b3c">
+              </div>
+            </div>
+          </div>
+
+          <!-- Preferences -->
+          <div class="glass-panel" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <h3 class="detail-section-title" style="margin-bottom: 16px;">System Preferences</h3>
+              
+              <div class="policy-toggle-row">
+                <div class="policy-meta">
+                  <span class="policy-label">Dark Mode (Recommended)</span>
+                  <p class="policy-desc">Reduce screen glare during code audits.</p>
+                </div>
+                <label class="policy-switch">
+                  <input type="checkbox" id="pref-dark" checked disabled>
+                  <span class="slider-toggle" style="cursor: not-allowed;"></span>
+                </label>
+              </div>
+
+              <div class="policy-toggle-row" style="border-bottom: none;">
+                <div class="policy-meta">
+                  <span class="policy-label">System Translation Language</span>
+                  <p class="policy-desc">Primary dialect used for indexing summary generation.</p>
+                </div>
+                <select id="pref-lang" style="background: rgba(0,0,0,0.25); border: 1px solid var(--glass-border); color: #FFFFFF; font-family: var(--font-family); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: var(--radius-sm); outline: none;">
+                  <option value="en">English (US)</option>
+                  <option value="es">Español</option>
+                  <option value="fr">Français</option>
+                  <option value="de">Deutsch</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="primary-btn" style="background: var(--danger-color); box-shadow: 0 4px 14px rgba(239, 68, 68, 0.25); margin-top: 24px;" onclick="handleDeauthorize()">
+              <i data-lucide="log-out"></i> De-authorize & Log Out
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+  <!-- MODALS OVERLAYS -->
+
+  <!-- VOICE INPUT MODAL -->
+  <div id="voice-input-modal" class="modal-overlay">
+    <div class="glass-card modal-overlay-body" style="text-align: center; max-width: 320px;">
+      <h3 class="card-title" id="voice-modal-title">Listening to vocal inputs...</h3>
+      
+      <div class="waveform-container" id="voice-input-waveform">
+        <!-- JS generates bars -->
+      </div>
+      
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 24px;" id="voice-modal-sub">"How does our deployment pipeline work?"</p>
+      
+      <button class="modal-cancel-btn" onclick="closeVoiceInputModal()">Cancel Session</button>
+    </div>
+  </div>
+
+  <!-- VOICE OUTPUT MODAL -->
+  <div id="voice-output-modal" class="modal-overlay">
+    <div class="glass-card modal-overlay-body" style="text-align: center; max-width: 320px;">
+      <h3 class="card-title">AI Voice Output Active</h3>
+      
+      <div class="waveform-container" id="voice-output-waveform">
+        <!-- JS generates bars -->
+      </div>
+      
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 24px;">Reading back semantic query results via audio synthesizer...</p>
+      
+      <button class="modal-cancel-btn" style="border-color: var(--glass-border);" onclick="closeVoiceOutputModal()">Mute Audio</button>
+    </div>
+  </div>
+
+  <!-- DOCUMENT UPLOAD PROGRESS MODAL -->
+  <div id="upload-modal" class="modal-overlay">
+    <div class="glass-card upload-modal-body">
+      <h3 class="card-title" style="margin-bottom: 16px;">OCR Ingestion Queue</h3>
+      
+      <div id="upload-form-inputs">
+        <div class="input-group">
+          <label class="input-label" style="text-align: left; display: block;">File Name</label>
+          <div class="input-container">
+            <i data-lucide="file-plus"></i>
+            <input type="text" id="upload-file-name" placeholder="EKS_ingress_configurations.pdf">
+          </div>
+        </div>
+        <button class="primary-btn" onclick="startSimulatedUpload()">
+          <i data-lucide="upload-cloud"></i> Begin Ingest
+        </button>
+        <button class="modal-cancel-btn" style="margin-top: 12px; border-color: transparent;" onclick="closeUploadModal()">Close</button>
+      </div>
+
+      <div id="upload-progress-box" style="display: none;">
+        <div class="upload-progress-container">
+          <div class="indicator-dot" style="background: var(--primary-color); animation: glowPulse 1s infinite;"></div>
+          <span class="progress-step-text" id="upload-progress-step">Uploading file streams...</span>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="upload-progress-fill"></div>
+          </div>
+          <span class="progress-pct" id="upload-progress-pct">0%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEETING RECORDER MODAL -->
+  <div id="meeting-modal" class="modal-overlay">
+    <div class="glass-card modal-overlay-body" style="text-align: center; max-width: 360px;">
+      <h3 class="card-title">Recording Live Sync</h3>
+      
+      <div class="timer-container" style="display: flex; align-items: center; justify-content: center; gap: 8px; margin: 16px 0;">
+        <div class="indicator-dot" style="background: var(--danger-color); animation: pulseGreen 1s infinite;"></div>
+        <span style="font-size: 20px; font-weight: 800; font-family: monospace;" id="meeting-timer">00:00</span>
+      </div>
+
+      <div class="waveform-container" id="meeting-waveform">
+        <!-- JS generated bars -->
+      </div>
+
+      <div class="live-transcript-box">
+        <div class="live-transcript-lbl">LIVE TRANSCRIBING...</div>
+        <p class="live-transcript-text" id="meeting-live-transcript">Initializing microphone connection...</p>
+      </div>
+
+      <button class="primary-btn" style="background: var(--danger-color); box-shadow: 0 4px 14px rgba(239, 68, 68, 0.25);" onclick="stopSimulatedMeeting()">
+        <i data-lucide="square"></i> Complete and Compile
+      </button>
+    </div>
+  </div>
+
+  <!-- APPLICATION LOGIC SCRIPT -->
+  <script src="App.js"></script>
+</body>
+</html>
